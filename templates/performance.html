@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Dataset Comparison | PhishGuard{% endblock %}{% block content %}
+<div class="page-heading"><h1>Dataset Performance Comparison</h1><p>Compare the same models and evaluation metrics across Dataset A and Dataset B.</p></div>
+{% if metrics.get('dataset_a') and metrics.get('dataset_b') %}
+<div class="dataset-upload-grid comparison-dataset-info">
+{% for key,title in [('dataset_a','Dataset A'),('dataset_b','Dataset B')] %}<div class="panel"><h3>{{title}}</h3><p>{{overview.get(key,{}).get('filename','Dataset')}}</p><div class="mini-stats"><b>{{overview.get(key,{}).get('rows','—')}}</b><span>Rows</span></div></div>{% endfor %}
+</div>
+<div class="table-wrap"><table><thead><tr><th>ML Model</th><th colspan="2">Accuracy</th><th colspan="2">Precision</th><th colspan="2">Recall</th><th colspan="2">F1 Score</th></tr><tr><th></th><th>Dataset A</th><th>Dataset B</th><th>Dataset A</th><th>Dataset B</th><th>Dataset A</th><th>Dataset B</th><th>Dataset A</th><th>Dataset B</th></tr></thead><tbody>
+{% for name,a in metrics.dataset_a.items() %}{% set b=metrics.dataset_b.get(name,{}) %}<tr><td>{{name}}</td><td>{{a.accuracy}}%</td><td>{{b.get('accuracy','—')}}%</td><td>{{a.precision}}%</td><td>{{b.get('precision','—')}}%</td><td>{{a.recall}}%</td><td>{{b.get('recall','—')}}%</td><td><b>{{a.f1}}%</b></td><td><b>{{b.get('f1','—')}}%</b></td></tr>{% endfor %}
+</tbody></table></div>
+<div class="comparison-note"><b>How to interpret this comparison</b><p>Higher scores indicate better performance on that dataset's held-out test split. Since the two test sets contain different URLs, this is a comparison of within-dataset performance—not a cross-dataset generalization test. To test generalization, train on Dataset A and evaluate on Dataset B (and vice versa).</p></div>
+<div class="center-actions"><a class="btn" href="{{url_for('graphs')}}">View Comparison Graphs</a><a class="btn secondary" href="{{url_for('scanner')}}">Test a URL</a></div>
+{% else %}<div class="empty panel">Upload both datasets to view their comparison.</div><a class="btn" href="{{url_for('upload')}}">Upload Datasets</a>{% endif %}
+{% endblock %}

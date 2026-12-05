@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Login | PhishGuard{% endblock %}{% block content %}
+<div class="auth-wrap"><form class="auth-card" method="post"><div class="lock">🔐</div><h1>Login</h1><p class="muted">Malicious and Phishing URL Detection Using Machine Learning</p><label>Username</label><input name="username" required autocomplete="username" placeholder="Enter username"><label>Password</label><input name="password" type="password" required autocomplete="current-password" placeholder="Enter password"><button class="btn full">🚀 Login to Dashboard</button><a class="back" href="{{url_for('home')}}">← Back to Home</a></form></div>
+{% endblock %}

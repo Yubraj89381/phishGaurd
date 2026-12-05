@@ -1,0 +1,11 @@
+1. Extract this ZIP completely. Open the folder containing app.py in VS Code.
+2. Stop any old Flask terminal using Ctrl+C.
+3. In the VS Code PowerShell terminal run: .\START_WINDOWS.bat
+   The launcher uses your installed Python, installs dependencies and tests the pages.
+   Internet is required for the first dependency installation.
+4. Open the URL printed in the terminal (normally http://127.0.0.1:5000).
+5. Login admin / admin123. Upload both CSV files from datasets and wait for training.
+   Full training may take a long time; terminal prints progress.
+If installation fails with Python 3.14, install Python 3.12 or 3.13, delete .venv,
+then run py -3.12 -m venv .venv (or py -3.13 -m venv .venv), and retry the launcher.
+If startup fails, copy the complete terminal error. Do not use Live Server.

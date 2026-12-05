@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Compare Datasets | PhishGuard{% endblock %}{% block content %}
+<div class="page-heading"><h1>Upload & Compare Two Datasets</h1><p>Train the same machine-learning models on both datasets and compare their results.</p></div>
+<form class="compare-upload" method="post" enctype="multipart/form-data">
+  <div class="dataset-upload-grid">
+    <section class="upload-card"><div class="big-icon">📁</div><h2>Dataset A</h2><p class="muted">Select your first phishing URL dataset.</p><label class="dropzone">Choose Dataset A<input type="file" name="dataset_a" accept=".csv,.xlsx,.xls" required></label></section>
+    <section class="upload-card"><div class="big-icon">📂</div><h2>Dataset B</h2><p class="muted">Select your second phishing URL dataset.</p><label class="dropzone">Choose Dataset B<input type="file" name="dataset_b" accept=".csv,.xlsx,.xls" required></label></section>
+  </div>
+  <div class="comparison-note"><b>Fair comparison settings</b><p>Both datasets use the same 34 URL features, six ML algorithms, 80/20 stratified train/test split, and random seed (42). Each model is trained and evaluated separately on each dataset.</p></div>
+  <button class="btn full compare-submit">Upload Both Datasets & Compare Results</button>
+</form>
+{% if overview %}
+<section class="overview"><h2>Previously Uploaded Datasets</h2><div class="dataset-upload-grid">
+{% for key,title in [('dataset_a','Dataset A'),('dataset_b','Dataset B')] %}{% if overview.get(key) %}<div class="panel"><h3>{{title}}</h3><p>{{overview[key].filename}}</p><p>{{overview[key].rows}} rows · {{overview[key].columns}} columns · {{overview[key].format}}</p></div>{% endif %}{% endfor %}
+</div><a class="btn" href="{{url_for('performance')}}">View Comparison</a></section>
+{% endif %}
+{% endblock %}

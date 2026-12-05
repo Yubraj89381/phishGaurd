@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Comparison Graphs | PhishGuard{% endblock %}{% block content %}
+<div class="page-heading"><h1>Dataset Comparison Graphs</h1><p>Compare model performance using identical evaluation metrics.</p></div>
+{% if metrics.get('dataset_a') and metrics.get('dataset_b') %}
+{% for metric,title in [('accuracy','Accuracy'),('f1','F1 Score')] %}
+<div class="panel chart-panel"><h2>{{title}} by Model</h2>
+{% for name,a in metrics.dataset_a.items() %}
+<p>{{name}}</p>
+{% for key,label in [('dataset_a','A'),('dataset_b','B')] %}
+{% set value=metrics[key].get(name,{}).get(metric,0) %}
+<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><span>{{label}}</span><div style="flex:1;background:#27334a;border-radius:4px"><div style="width:{{value}}%;height:14px;background:{{'#58a6ff' if key=='dataset_a' else '#35c49a'}};border-radius:4px"></div></div><span>{{value}}%</span></div>
+{% endfor %}{% endfor %}</div>{% endfor %}
+{% else %}<div class="empty panel">Upload both datasets to generate comparison graphs.</div>{% endif %}
+{% endblock %}
